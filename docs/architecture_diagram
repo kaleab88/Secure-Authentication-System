@@ -1,0 +1,30 @@
+// Secure Authentication System Architecture
+digraph Architecture {
+	graph [rankdir=TB splines=ortho]
+	nodesep=0.5 rankdir=TB ranksep=0.75
+	node [fillcolor="#DCE8F1" fontname=Arial shape=box style=filled]
+	User [label="User / Client" fillcolor="#FBE5D6"]
+	subgraph cluster_App {
+		color="#638DC7" label="Application Layer" rank=same style=rounded
+		Main [label="main.py (Entry Point)" fillcolor="#FFFFFF"]
+		Auth [label="Authentication Module
+(Login, Registration)" fillcolor="#E2F0D9"]
+		Access [label="Access Control (RBAC)" fillcolor="#E2F0D9"]
+		Main -> Auth
+		Auth -> Access [label="Check Role"]
+	}
+	subgraph cluster_Data {
+		color="#B889BA" label="Data & Audit Layer" style=rounded
+		DB [label="SQLite Database
+(Users Table)" fillcolor="#F4C8C2" shape=cylinder]
+		Logger [label="Logging System
+(Logs Table)" fillcolor="#FFF2CC" shape=box3d]
+	}
+	User -> Main [label="Input Credentials"]
+	Auth -> DB [label="Verify Hash /
+Update Attempts"]
+	Auth -> Logger [label="Log Events (Success/Failure)"]
+	Access -> DB [label="Check Role"]
+	Access -> Logger [label="Log Unauthorized Access"]
+	Logger -> Main [label="Fetch Logs (Admin Only)" dir=back]
+}

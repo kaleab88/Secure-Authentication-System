@@ -1,0 +1,14 @@
+# Virtual environment
+/venv/
+
+# Byte-code files
+*.pyc
+
+# Cache
+__pycache__/
+
+# Database file (keep it out of the repository)
+database/database.db
+
+# Logs
+logs/
